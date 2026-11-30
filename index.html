@@ -202,7 +202,7 @@ section>*{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<audio id="bg" src="assets/sing.mp3" loop></audio>
+<audio id="bg" src="assets/song.mp3" loop preload="auto"></audio>
 <button id="music-btn" onclick="toggleMusic()" aria-label="Música">
   <svg id="ip" style="display:none" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
   <svg id="ia" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
@@ -358,7 +358,7 @@ section>*{position:relative;z-index:1}
 
 <script>
 const $=id=>document.getElementById(id), bg=$('bg');
-let playing=false;
+let playing=false; setIcon();
 function setIcon(){ $('ip').style.display=playing?'none':'block'; $('ia').style.display=playing?'block':'none'; $('music-btn').classList.toggle('playing',playing) }
 function toggleMusic(){ playing?bg.pause():bg.play().catch(()=>{}); playing=!playing; setIcon() }
 
@@ -368,11 +368,15 @@ const hn=$('heroName');
 
 function openEnv(){
   document.querySelector('.env-wrap').classList.add('open');
+
+  // Reproducir DE INMEDIATO, dentro del gesto del usuario (clic/toque)
+  bg.currentTime = 0;
+  bg.play().then(()=>{playing=true;setIcon()}).catch(()=>{playing=false;setIcon()});
+
   setTimeout(()=>{
     $('envelope-screen').classList.add('fade-out');
     document.body.classList.add('open');
     hn.querySelectorAll('span').forEach(s=>s.style.animationPlayState='running');
-    bg.play().then(()=>{playing=true;setIcon()}).catch(()=>{playing=false;setIcon()});
     initReveal(); burst();
   },1000);
 }
