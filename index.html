@@ -192,7 +192,27 @@ section>*{position:relative;z-index:1}
 .spot iframe{display:block}
 .cam{width:54px;height:54px;fill:none;stroke:var(--gold);stroke-width:1;margin-bottom:18px}
 
-@media(max-width:400px){.env-title{font-size:68px}.script{font-size:76px}.hero .script{font-size:80px}.data{font-size:27px}.envelope{width:290px;height:190px}.envelope::before,.envelope::after{border-top-width:95px;border-bottom-width:95px;border-right-width:145px;border-left-width:145px}.flap{border-left-width:145px;border-right-width:145px;border-top-width:105px}.seal{top:72px}.cbox{width:64px}.chips{gap:14px}}
+/* ===== MESA DE REGALOS ===== */
+.gift-opts{display:flex;flex-direction:column;gap:14px;width:100%;max-width:400px;margin:28px auto 0}
+.gift-opt{padding:22px 18px;border:1px solid rgba(199,154,59,.55);outline:1px solid rgba(199,154,59,.25);outline-offset:6px;background:rgba(255,255,255,.45)}
+.gift-opt .data{font-size:26px}
+.gift-opt p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--muted);margin-top:6px;line-height:1.5}
+.bank{width:100%;max-width:400px;margin:36px auto 0;padding:34px 22px;background:linear-gradient(160deg,#4d0f26,#7B1E3F);color:#fff;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:8px;box-shadow:0 24px 50px -20px rgba(123,30,63,.5)}
+.bank .lb{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);margin-top:18px}
+.bank .lb:first-child{margin-top:0}
+.bank .v{font-family:'Cormorant Garamond',serif;font-size:24px;margin-top:4px}
+.bank .num{font-family:'Cinzel',serif;font-size:21px;letter-spacing:2px;color:var(--gold2);margin-top:6px;word-spacing:4px}
+.bank .btn{margin-top:22px;padding:13px 22px;font-size:11px;color:var(--gold2);border-color:var(--gold2)}
+.bank .btn::before{background:var(--gold)}
+.bank .btn:hover{color:#2b1a20}
+
+/* ===== PASES NOMINALES ===== */
+.prow{width:100%;max-width:400px;margin:0 auto 22px;padding:6px 0 0}
+.prow small{display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.prow .inp{padding:10px 0}
+.pg-name{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;line-height:1.25;margin:6px 0 4px}
+
+@media(max-width:400px){.env-title{font-size:68px}.script{font-size:76px}.hero .script{font-size:80px}.data{font-size:27px}.envelope{width:290px;height:190px}.envelope::before,.envelope::after{border-top-width:95px;border-bottom-width:95px;border-right-width:145px;border-left-width:145px}.flap{border-left-width:145px;border-right-width:145px;border-top-width:105px}.seal{top:72px}.cbox{width:64px}.chips{gap:14px}.bank .num{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.rz{opacity:1;transform:none;filter:none}.hero .script span{opacity:1;transform:none}}
 
 /* ===== FIX NOMBRE HERO: aparece desde abajo, sin recorte ===== */
@@ -307,6 +327,24 @@ section>*{position:relative;z-index:1}
   <div class="photo rz d2"><img src="assets/8.jpg" alt="Dress code" onerror="this.parentNode.style.display='none'"></div>
 </section>
 
+<section class="alt" id="regalos">
+  <svg class="cam rv" viewBox="0 0 24 24"><path d="M3 10h18v3H3zM12 10v11M5 13v8h14v-8M12 10c-2-4-6-4-6-1.5S10 10 12 10zm0 0c2-4 6-4 6-1.5S14 10 12 10z"/></svg>
+  <div class="title rv d1">Mesa de regalos</div>
+  <div class="data rv d2" style="font-size:38px">Opciones de Regalo</div>
+  <p class="serif rv d3" style="margin:20px auto 0;font-size:21px">Tu presencia es el mejor regalo que puedo recibir. Si deseas tener un detalle conmigo, será recibido con todo mi cariño y gratitud de las siguientes maneras:</p>
+  <div class="gift-opts rv d3">
+    <div class="gift-opt"><div class="data">Lluvia de sobres</div><p>Podrás entregar tu sobre con tu obsequio el día de la celebración.</p></div>
+    <div class="gift-opt"><div class="data">Aportación por transferencia</div><p>Si prefieres, puedes enviar tu aportación a los siguientes datos bancarios.</p></div>
+  </div>
+  <div class="bank rz d4">
+    <div class="lb">Banco</div><div class="v">BBVA</div>
+    <div class="lb">Número de tarjeta</div><div class="num" id="card">4152 3142 2308 6268</div>
+    <div class="lb">A nombre de</div><div class="v">Martin Lara</div>
+    <button class="btn" id="copyBtn" onclick="copyCard()">Copiar número de tarjeta</button>
+  </div>
+  <p class="serif rv d4" style="margin-top:34px;font-size:20px">¡Gracias por tu cariño y generosidad!</p>
+</section>
+
 <section>
   <svg class="cam rv" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
   <div class="title rv d1">Momentos</div>
@@ -331,7 +369,8 @@ section>*{position:relative;z-index:1}
     <div class="title">Acceso al Evento</div>
     <div class="photo" style="background:#4d0f26;padding:40px 20px;max-width:380px;border-color:var(--gold)">
       <div class="tag" style="color:var(--gold2)">Pase de invitado</div>
-      <div class="serif" style="color:#f4dfe6;font-size:18px">Pases asignados</div>
+      <div class="pg-name" id="pg"></div>
+      <div class="serif" style="color:#f4dfe6;font-size:18px;margin:10px auto 0">Pases asignados</div>
       <div id="pn" style="font-family:'Cinzel',serif;font-size:64px;color:var(--gold2);line-height:1.1">0</div>
       <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#c9a9b4;margin-top:18px">Muestra esta pantalla al llegar</div>
     </div>
@@ -339,10 +378,17 @@ section>*{position:relative;z-index:1}
 
   <div class="title rv" style="margin-top:50px">RSVP</div>
   <div class="data rv d1" style="font-size:36px">Confirmar Asistencia</div>
-  <p class="serif rv d2" style="margin:14px 0 28px;font-size:20px">Agradeceremos tu confirmación lo antes posible.</p>
-  <div class="fg rv d3"><input class="inp" id="rn" placeholder="Tu nombre y apellido"></div>
-  <div class="fg rv d3"><select class="inp" id="rs"><option value="" disabled selected>¿Nos acompañarás?</option><option value="yes">Con gusto asistiré</option><option value="no">No me será posible asistir</option></select></div>
-  <div class="fg"><select class="inp" id="rg" style="display:none"></select></div>
+  <p class="serif rv d2" style="margin:14px 0 28px;font-size:20px" id="rsvpIntro">Agradeceremos tu confirmación lo antes posible.</p>
+
+  <!-- Con pase nominal (?id=n): cada invitado confirma por separado -->
+  <div id="rsvpMulti" style="display:none;width:100%"></div>
+
+  <!-- Sin pase (link general) -->
+  <div id="rsvpSingle" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <div class="fg rv d3"><input class="inp" id="rn" placeholder="Tu nombre y apellido"></div>
+    <div class="fg rv d3"><select class="inp" id="rs"><option value="" disabled selected>¿Nos acompañarás?</option><option value="yes">Con gusto asistiré</option><option value="no">No me será posible asistir</option></select></div>
+    <div class="fg"><select class="inp" id="rg" style="display:none"></select></div>
+  </div>
   <button class="btn rv d4" onclick="sendRSVP()">Confirmar por WhatsApp</button>
 
   <div class="title rv" style="margin-top:60px">Mensajes</div>
@@ -418,11 +464,57 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 
-// Pases (opcional por URL: ?p=4) y RSVP
+// Copiar tarjeta
+function copyCard(){
+  const num=$('card').textContent.replace(/\s/g,''), b=$('copyBtn');
+  const ok=()=>{b.textContent='¡Número copiado!';setTimeout(()=>b.textContent='Copiar número de tarjeta',2200)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(ok).catch(()=>fb())}else fb();
+  function fb(){const t=document.createElement('textarea');t.value=num;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
+}
+
+/* ===== LISTA DE INVITADOS (ID -> [nombre, pases]) =====
+   Generada desde "Invitados_XV-Arlette_con_links.xlsx" */
+const GUESTS={"1": ["Maria Victoria Salinas", 1], "2": ["Karla", 1], "3": ["César", 1], "4": ["Jazmin", 1], "5": ["Sara", 1], "6": ["Camila", 1], "7": ["Alexa Reyes", 1], "8": ["Victoria Saldivar Rdz", 3], "9": ["Diego", 1], "10": ["Estrella", 1], "11": ["Kimberly", 1], "12": ["Diego O.", 1], "13": ["Karleth", 1], "14": ["Zaira", 1], "15": ["Antonio", 1], "16": ["Angel", 1], "17": ["Fam. Lara Alcacio", 5], "18": ["Verónica Alcacio Ortiz", 4], "19": ["Ivan Alcacio Ortiz", 2], "20": ["Familia Alcacio Ortega", 4], "21": ["Fam. González Lara", 3], "22": ["Gabriel Alcacio Ortiz", 4], "23": ["Fam. Alcacio González", 4], "24": ["Fam. de Leon Guerrero", 4], "25": ["Fam. Rodriguez Perez", 5], "26": ["Fam. Gómez Rodríguez", 4], "27": ["Fam. Rodríguez Coronado", 5], "28": ["Guadalupe Ortiz y Jorge Rdz", 2], "29": ["Graciela Ortiz", 2], "30": ["Fam. Valdez García", 3], "31": ["Ricardo Ortiz Cruz", 1], "32": ["Ricardo Ortiz y Fam.", 5], "33": ["Oscar Ortiz y Fam.", 2], "34": ["Adrián Ortiz Fam.", 2], "35": ["Fam. Ortiz Vázquez", 4], "36": ["Fam. Ortiz Castro", 4], "37": ["Juana Ortiz Martínez", 1], "38": ["Fam. García Nieto", 3], "39": ["Fam. Vazquez Gutiérrez", 7], "40": ["Fam. Vázquez Rocha", 4], "41": ["Juan de Dios Vázquez Gutiérrez", 1], "42": ["Leticia Vázquez Gtz y Fam.", 4], "43": ["Fam. Hernández Balderas", 5], "44": ["Cirila Hernández Olvera", 2], "45": ["Patricia Hernández Olvera", 2], "46": ["Fam. Hernández Contreras", 4], "47": ["Luis Ortiz Esparza", 3], "48": ["Luis Ortiz y Fam.", 4], "49": ["Carolina Contreras", 5], "50": ["Yadira Contreras", 2], "51": ["Norma Contreras", 4], "52": ["Rubén Jiménez", 2], "53": ["Eberardo Mendoza", 2], "54": ["Laura Rico", 6], "55": ["Maria Corpus", 2], "56": ["Gael", 2], "57": ["Francisco Monsiváis", 2], "58": ["Susana Pérez", 4]};
+
+// Pases nominales (?id=n) y RSVP
 const qs=new URLSearchParams(location.search), phone="524443800404";
-let pases=parseInt(qs.get('p')||qs.get('pases'))||10;
-if(qs.get('p')||qs.get('pases')){ $('pases').style.display='block'; $('pn').textContent=pases }
+const gid=(qs.get('id')||'').trim(), guest=GUESTS[gid]||null;
 const rs=$('rs'), rg=$('rg');
+let pases=10;
+
+if(guest){
+  pases=guest[1];
+  $('pases').style.display='block'; $('pn').textContent=pases; $('pg').textContent=guest[0];
+  $('rsvpSingle').style.display='none';
+  $('rsvpIntro').textContent=pases>1
+    ? 'Cada invitado puede confirmar su asistencia de forma individual.'
+    : 'Agradeceremos tu confirmación lo antes posible.';
+  buildRows();
+} else {
+  // Link general sin ID (compatibilidad): ?p=4 muestra el número de pases
+  const pp=parseInt(qs.get('p')||qs.get('pases'));
+  if(pp){ pases=pp; $('pases').style.display='block'; $('pn').textContent=pp; $('pg').style.display='none' }
+}
+
+function buildRows(){
+  const box=$('rsvpMulti'); box.style.display='block';
+  // Nombres sugeridos: 1 pase -> nombre de la lista; "A y B" con 2 pases -> uno cada quien
+  let pre=[];
+  const nm=guest[0];
+  if(!/^fam/i.test(nm)&&!/\bfam\.?$/i.test(nm)){
+    if(pases===1) pre=[nm];
+    else { const pts=nm.split(/\s+y\s+/i); if(pts.length===pases) pre=pts }
+  }
+  for(let i=0;i<pases;i++){
+    const d=document.createElement('div'); d.className='prow';
+    d.innerHTML=`<small>Invitado ${i+1}</small>
+      <input class="inp pn" placeholder="Nombre y apellido">
+      <select class="inp ps"><option value="" disabled selected>¿Asistirá?</option><option value="yes">Con gusto asistiré</option><option value="no">No me será posible asistir</option></select>`;
+    d.querySelector('.pn').value=pre[i]||'';
+    box.appendChild(d);
+  }
+}
+
 rs.addEventListener('change',e=>{
   if(e.target.value==='yes'){
     rg.style.display='block';
@@ -430,11 +522,28 @@ rs.addEventListener('change',e=>{
     for(let i=1;i<=pases;i++)rg.innerHTML+=`<option value="${i}">${i} persona${i>1?'s':''}</option>`;
   } else {rg.style.display='none';rg.value=''}
 });
+
 function sendRSVP(){
-  const n=$('rn').value.trim(), s=rs.value, g=rg.value;
+  if(guest){
+    const rows=[...document.querySelectorAll('.prow')], yes=[], no=[];
+    for(const r of rows){
+      const n=r.querySelector('.pn').value.trim(), s=r.querySelector('.ps').value;
+      if(!n&&!s) continue;                       // pase sin usar
+      if(!n||!s){alert("Completa el nombre y la opción de asistencia de cada invitado que vayas a confirmar.");return}
+      (s==='yes'?yes:no).push(n);
+    }
+    if(!yes.length&&!no.length){alert("Escribe el nombre y selecciona la asistencia de al menos un invitado.");return}
+    let m=`¡Hola! Somos ${guest[0]} (ID ${gid}). Respondemos a la invitación a los XV años de Arlette:\n`;
+    if(yes.length) m+=`\n✅ Asistirán (${yes.length}):\n`+yes.map(x=>`• ${x}`).join('\n');
+    if(no.length)  m+=`\n❌ No podrán asistir (${no.length}):\n`+no.map(x=>`• ${x}`).join('\n');
+    m+=`\n\nPases asignados: ${pases}`;
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(m)}`,'_blank');
+    return;
+  }
+  const n=$('rn').value.trim(), s=rs.value, gg=rg.value;
   if(!n||!s){alert("Por favor, escribe tu nombre y selecciona una opción de asistencia.");return}
-  if(s==='yes'&&!g){alert("Por favor, indica cuántas personas asistirán.");return}
-  const m=s==='yes'?`¡Hola! Soy ${n}. Sí, confirmo con gusto mi asistencia a los XV años de Arlette. Seremos ${g} persona(s) en total.`:`¡Hola! Soy ${n}. Lamentablemente no me será posible asistir a los XV años de Arlette. Agradezco mucho la invitación.`;
+  if(s==='yes'&&!gg){alert("Por favor, indica cuántas personas asistirán.");return}
+  const m=s==='yes'?`¡Hola! Soy ${n}. Sí, confirmo con gusto mi asistencia a los XV años de Arlette. Seremos ${gg} persona(s) en total.`:`¡Hola! Soy ${n}. Lamentablemente no me será posible asistir a los XV años de Arlette. Agradezco mucho la invitación.`;
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(m)}`,'_blank');
 }
 function sendWish(){
