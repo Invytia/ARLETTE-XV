@@ -476,8 +476,12 @@ function copyCard(){
    Generada desde "Invitados_XV-Arlette_con_links.xlsx" */
 const GUESTS={"1": ["Maria Victoria Salinas", 1], "2": ["Karla", 1], "3": ["César", 1], "4": ["Jazmin", 1], "5": ["Sara", 1], "6": ["Camila", 1], "7": ["Alexa Reyes", 1], "8": ["Victoria Saldivar Rdz", 3], "9": ["Diego", 1], "10": ["Estrella", 1], "11": ["Kimberly", 1], "12": ["Diego O.", 1], "13": ["Karleth", 1], "14": ["Zaira", 1], "15": ["Antonio", 1], "16": ["Angel", 1], "17": ["Fam. Lara Alcacio", 5], "18": ["Verónica Alcacio Ortiz", 4], "19": ["Ivan Alcacio Ortiz", 2], "20": ["Familia Alcacio Ortega", 4], "21": ["Fam. González Lara", 3], "22": ["Gabriel Alcacio Ortiz", 4], "23": ["Fam. Alcacio González", 4], "24": ["Fam. de Leon Guerrero", 4], "25": ["Fam. Rodriguez Perez", 5], "26": ["Fam. Gómez Rodríguez", 4], "27": ["Fam. Rodríguez Coronado", 5], "28": ["Guadalupe Ortiz y Jorge Rdz", 2], "29": ["Graciela Ortiz", 2], "30": ["Fam. Valdez García", 3], "31": ["Ricardo Ortiz Cruz", 1], "32": ["Ricardo Ortiz y Fam.", 5], "33": ["Oscar Ortiz y Fam.", 2], "34": ["Adrián Ortiz Fam.", 2], "35": ["Fam. Ortiz Vázquez", 4], "36": ["Fam. Ortiz Castro", 4], "37": ["Juana Ortiz Martínez", 1], "38": ["Fam. García Nieto", 3], "39": ["Fam. Vazquez Gutiérrez", 7], "40": ["Fam. Vázquez Rocha", 4], "41": ["Juan de Dios Vázquez Gutiérrez", 1], "42": ["Leticia Vázquez Gtz y Fam.", 4], "43": ["Fam. Hernández Balderas", 5], "44": ["Cirila Hernández Olvera", 2], "45": ["Patricia Hernández Olvera", 2], "46": ["Fam. Hernández Contreras", 4], "47": ["Luis Ortiz Esparza", 3], "48": ["Luis Ortiz y Fam.", 4], "49": ["Carolina Contreras", 5], "50": ["Yadira Contreras", 2], "51": ["Norma Contreras", 4], "52": ["Rubén Jiménez", 2], "53": ["Eberardo Mendoza", 2], "54": ["Laura Rico", 6], "55": ["Maria Corpus", 2], "56": ["Gael", 2], "57": ["Francisco Monsiváis", 2], "58": ["Susana Pérez", 4]};
 
+// Números de WhatsApp (con lada de país 52)
+const PHONE_RSVP="524443800404";  // Confirmación de asistencia: 444 380 0404
+const PHONE_WISH="524446365512";  // Muro de los deseos: 444 636 5512
+
 // Pases nominales (?id=n) y RSVP
-const qs=new URLSearchParams(location.search), phone="524446365512";
+const qs=new URLSearchParams(location.search);
 const gid=(qs.get('id')||'').trim(), guest=GUESTS[gid]||null;
 const rs=$('rs'), rg=$('rg');
 let pases=10;
@@ -537,19 +541,19 @@ function sendRSVP(){
     if(yes.length) m+=`\n✅ Asistirán (${yes.length}):\n`+yes.map(x=>`• ${x}`).join('\n');
     if(no.length)  m+=`\n❌ No podrán asistir (${no.length}):\n`+no.map(x=>`• ${x}`).join('\n');
     m+=`\n\nPases asignados: ${pases}`;
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(m)}`,'_blank');
+    window.open(`https://wa.me/${PHONE_RSVP}?text=${encodeURIComponent(m)}`,'_blank');
     return;
   }
   const n=$('rn').value.trim(), s=rs.value, gg=rg.value;
   if(!n||!s){alert("Por favor, escribe tu nombre y selecciona una opción de asistencia.");return}
   if(s==='yes'&&!gg){alert("Por favor, indica cuántas personas asistirán.");return}
   const m=s==='yes'?`¡Hola! Soy ${n}. Sí, confirmo con gusto mi asistencia a los XV años de Arlette. Seremos ${gg} persona(s) en total.`:`¡Hola! Soy ${n}. Lamentablemente no me será posible asistir a los XV años de Arlette. Agradezco mucho la invitación.`;
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(m)}`,'_blank');
+  window.open(`https://wa.me/${PHONE_RSVP}?text=${encodeURIComponent(m)}`,'_blank');
 }
 function sendWish(){
   const n=$('wn').value.trim(), w=$('wm').value.trim();
   if(!n||!w){alert("Por favor, ingresa tu nombre y tu mensaje.");return}
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Hola Arlette, soy ${n}. Te envío este mensaje con mucho cariño:\n\n"${w}"`)}`,'_blank');
+  window.open(`https://wa.me/${PHONE_WISH}?text=${encodeURIComponent(`Hola Arlette, soy ${n}. Te envío este mensaje con mucho cariño:\n\n"${w}"`)}`,'_blank');
 }
 </script>
 </body>
